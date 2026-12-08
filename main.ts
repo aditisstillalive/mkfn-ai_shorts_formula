@@ -6,21 +6,23 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 const LIMIT = 280;
-const MARGIN = 6; // stay at or under 274 characters
+const MARGIN = 0; // review 2 text is exactly 280 characters (code points); the gate allows 1..280
 
 type Section = { tag: string; body: string };
 
 // Pass 2: hook names frame + line + open loop (criterion 2); captions say why yellow (criterion 3);
 // beats keep the example's 02:00/03:30/05:00 times, a named re-hook and a loop-back ending (criterion 4).
 const SECTIONS: Section[] = [
-  { tag: "HOOK 0-2s", body: "06:00 alarm→+Δ wallet; 'My AI did this overnight' (loop:how?)" },
-  { tag: "CAPS", body: "1-word Montserrat lower; $/times yellow=proof" },
-  { tag: "BEATS", body: "2-8 02:00/8-14 03:30/14-20 05:00/20 rehook 'it broke'/26-30 balance+'tomorrow?'→loop" },
-  { tag: "TOOLS", body: "Runway 9:16/ElevenLabs 1.1x/CapCut cut 1.5s" },
+  // Review 2 (agy 59cc3202): two named re-hooks (8s 'wait', 20s 'broke'), ending loops to the 06:00 frame,
+  // Runway clip length named so the chain reruns the same.
+  { tag: "0-2s", body: "06:00 alarm→+wallet; 'My AI did this overnight' (open:how?)" },
+  { tag: "CAPS", body: "1-word Montserrat lower-3rd; $/time yellow=proof" },
+  { tag: "MAP", body: "2-8 02:00/8-14 03:30 rehook:'wait'/14-20 05:00/20-26 rehook:'broke'/26-30 final+'tomorrow?'→06:00" },
+  { tag: "TOOLS", body: "Runway 9:16 5s/ElevenLabs 1.1x/CapCut 1.5s-cut" },
 ];
 
 function render(sections: Section[]): string {
-  return sections.map((s) => `${s.tag}: ${s.body}.`).join(" ");
+  return sections.map((s) => `${s.tag}: ${s.body}`).join(". ");
 }
 
 const entry = render(SECTIONS);
