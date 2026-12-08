@@ -10,16 +10,17 @@ const MARGIN = 6; // stay at or under 274 characters
 
 type Section = { tag: string; body: string };
 
-// Pass 1: one compact clause per section; beats carry the example's own times.
+// Pass 2: hook names frame + line + open loop (criterion 2); captions say why yellow (criterion 3);
+// beats keep the example's 02:00/03:30/05:00 times, a named re-hook and a loop-back ending (criterion 4).
 const SECTIONS: Section[] = [
-  { tag: "HOOK 0-2s", body: "06:00 alarm→+Δ wallet, text 'My AI did this overnight'" },
-  { tag: "CAPS", body: "word-pop Montserrat 900 low-center, $/times yellow" },
-  { tag: "BEATS", body: "2-8 02:00/8-14 03:30/14-20 05:00/20 rehook 'then it broke'/26-30 balance+'tomorrow?'→loop" },
-  { tag: "TOOLS", body: "Runway 9:16, ElevenLabs 1.1x, CapCut cut/1.5s" },
+  { tag: "HOOK 0-2s", body: "06:00 alarm→+Δ wallet; 'My AI did this overnight' (loop:how?)" },
+  { tag: "CAPS", body: "1-word Montserrat lower; $/times yellow=proof" },
+  { tag: "BEATS", body: "2-8 02:00/8-14 03:30/14-20 05:00/20 rehook 'it broke'/26-30 balance+'tomorrow?'→loop" },
+  { tag: "TOOLS", body: "Runway 9:16/ElevenLabs 1.1x/CapCut cut 1.5s" },
 ];
 
 function render(sections: Section[]): string {
-  return sections.map((s) => `${s.tag}: ${s.body}`).join(". ");
+  return sections.map((s) => `${s.tag}: ${s.body}.`).join(" ");
 }
 
 const entry = render(SECTIONS);
